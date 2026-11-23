@@ -128,7 +128,7 @@ def _write_plotting_gene_lists(
     }
 
 
-@custom_task(cpu=4, memory=384, storage_gib=1000)
+@custom_task(cpu=4, memory=576, storage_gib=1000)
 def glue_preprocess_task(
     project_name: str,
     wt_anndata: LatchFile,
