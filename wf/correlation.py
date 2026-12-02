@@ -59,6 +59,25 @@ class IndexedMatrix:
         return np.asarray(self.matrix)[np.ix_(rows, cols)]
 
 
+def materialize_aligned_matrix(indexed: IndexedMatrix) -> IndexedMatrix:
+    """Detach aligned values from the full source before column conversion.
+
+    Callers must replace their original reference before converting to CSC so
+    the full source and both aligned sparse formats do not coexist.
+    """
+    logging.info(
+        "Subsetting correlation source %s to aligned shape %s...",
+        indexed.matrix.shape,
+        indexed.shape,
+    )
+    matrix = indexed[:, :]
+    return IndexedMatrix(
+        matrix,
+        np.arange(matrix.shape[0]),
+        np.arange(matrix.shape[1]),
+    )
+
+
 def optimize_indexed_matrix_columns(indexed: IndexedMatrix, cache=None) -> IndexedMatrix:
     """Convert a sparse source to CSC once for repeated gene-column access."""
     source = indexed.matrix

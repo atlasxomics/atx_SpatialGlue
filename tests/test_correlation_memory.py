@@ -1,4 +1,5 @@
 import importlib.util
+import weakref
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,24 @@ def _load_module(name, relative_path):
 
 corr = _load_module("wf_correlation", "wf/correlation.py")
 genestats = _load_module("wf_genestats", "wf/genestats.py")
+
+
+def test_aligned_source_is_released_before_csc_conversion():
+    base = sparse.csr_matrix(
+        [[0, 1, 2, 9], [3, 0, 4, 9], [0, 5, 0, 9]], dtype=np.float32
+    )
+    source_ref = weakref.ref(base)
+    indexed = corr.IndexedMatrix(base, [2, 0], [2, 1])
+    expected = indexed[:, :].toarray()
+    del base
+
+    indexed = corr.materialize_aligned_matrix(indexed)
+    assert source_ref() is None
+    assert indexed.matrix.shape == (2, 2)
+    optimized = corr.optimize_indexed_matrix_columns(indexed)
+    assert sparse.isspmatrix_csc(optimized.matrix)
+    np.testing.assert_array_equal(optimized[:, :].toarray(), expected)
+    np.testing.assert_array_equal(optimized[:, [1]].toarray(), expected[:, [1]])
 
 
 def _adata(X, obs_names, var_names):

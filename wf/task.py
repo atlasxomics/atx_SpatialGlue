@@ -991,6 +991,12 @@ def corr_task(
     gc.collect()
     utils.log_peak_memory("preparing indexed correlation inputs")
 
+    # Drop unaligned GE cells/genes before allocating CSC. Keep this separate
+    # from conversion so assigning X_ge releases the full source first.
+    X_ge = corr.materialize_aligned_matrix(X_ge)
+    gc.collect()
+    utils.log_peak_memory("subsetting GE to aligned cells and genes")
+
     # The retained matrices are accessed gene-by-gene for statistics,
     # correlation, and reports. One CSC conversion avoids rescanning every CSR
     # row for each chunk while keeping storage linear in the number of nonzeros.
