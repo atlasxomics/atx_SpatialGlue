@@ -135,7 +135,7 @@ metadata = LatchMetadata(
         "coverages_genome": LatchParameter(
             display_name="Genome",
             description="Genome identifier used by the track browser \
-                for coverage tracks, for example hg38, mm10, mm39, or rn6.",
+                for coverage tracks, for example hg38, mm10, mm39, rn6, or rn8.",
             batch_table_column=True,
         ),
         "generate_coverages": LatchParameter(

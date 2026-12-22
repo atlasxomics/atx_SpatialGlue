@@ -124,6 +124,8 @@ run /usr/local/bin/R -e "renv::restore()" && \
     /usr/local/bin/Rscript -e "library(ArchR); cat('ArchR ', as.character(packageVersion('ArchR')), '\n', sep = '')"
 
 run /usr/local/bin/R -e "BiocManager::install(c('BSgenome.Mmusculus.UCSC.mm39', 'TxDb.Mmusculus.UCSC.mm39.knownGene', 'org.Mm.eg.db'), ask = FALSE, update = FALSE)"
+# Custom rn8 (GRCr8, Ensembl 116) BSgenome; UCSC and Bioconductor have none.
+run /usr/local/bin/R -e "options(timeout = 3600); utils::install.packages('https://github.com/atlasxomics/atx-common/releases/download/rn8-reference-v1.0.0/BSgenome.Rnorvegicus.ATX.rn8_1.0.0.tar.gz', repos = NULL, type = 'source'); stopifnot(requireNamespace('BSgenome.Rnorvegicus.ATX.rn8', quietly = TRUE))"
 
 workdir /tmp/docker-build/work/
 
@@ -143,7 +145,7 @@ run printf '%s\n' \
 run python -m pip install --no-cache-dir --constraint /opt/latch/pip-constraints.txt SpatialGlue==1.1.5
 run python -m pip install --no-cache-dir --constraint /opt/latch/pip-constraints.txt leidenalg==0.10.2
 run python -m pip install --no-cache-dir --constraint /opt/latch/pip-constraints.txt snapatac2==2.8.0
-run python -m pip install --no-cache-dir --no-deps https://github.com/atlasxomics/atx-common/archive/refs/tags/v0.1.0.tar.gz
+run python -m pip install --no-cache-dir --no-deps https://github.com/atlasxomics/atx-common/archive/refs/tags/v0.2.0.tar.gz
 run mamba install --name spatialglue --yes \
     numpy=1.22.3 \
     pandas=1.4.2 \
