@@ -64,7 +64,8 @@ for (genome_pkg in c(
   "BSgenome.Hsapiens.UCSC.hg38",
   "BSgenome.Mmusculus.UCSC.mm10",
   "BSgenome.Mmusculus.UCSC.mm39",
-  "BSgenome.Rnorvegicus.UCSC.rn6"
+  "BSgenome.Rnorvegicus.UCSC.rn6",
+  "BSgenome.Rnorvegicus.ATX.rn8"
 )) {
   if (requireNamespace(genome_pkg, quietly = TRUE)) {
     load_bsgenome_object(genome_pkg)
@@ -146,6 +147,8 @@ load_project_genome <- function(proj) {
     genome_pkg <- "BSgenome.Mmusculus.UCSC.mm10"
   } else if (identical(genome, "mm39")) {
     genome_pkg <- "BSgenome.Mmusculus.UCSC.mm39"
+  } else if (identical(genome, "rn8")) {
+    genome_pkg <- "BSgenome.Rnorvegicus.ATX.rn8"
   } else if (identical(genome, "mm9")) {
     genome_pkg <- "BSgenome.Mmusculus.UCSC.mm9"
   }
